@@ -10,6 +10,7 @@
 <meta property="og:description" content="Дизайн и разработка современных сайтов под ключ — лендинги, интернет-магазины и редизайн.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b0c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23d9d4ca' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpath d='M18 16v32M24 16v32M40 16v32M46 16v32M18 29h28M18 35h28' stroke='%23f0efec' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" as="video" href="bg.mp4" type="video/mp4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap">
@@ -33,10 +34,10 @@
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--paper)}
 body{
   margin:0;
-  background:var(--paper);
+  background:transparent;
   color:var(--ink);
   font-family:var(--font);
   font-size:14px;
@@ -46,6 +47,7 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
+main,footer{position:relative;z-index:2}
 ::selection{background:#d9d4ca35;color:#fff}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:inherit;color:inherit}
@@ -56,7 +58,7 @@ h1,h2,h3,h4{margin:0;font-family:var(--display)}
 .backdrop{
   position:fixed;
   inset:0;
-  z-index:-3;
+  z-index:0;
   overflow:hidden;
   pointer-events:none;
   background:var(--paper);
@@ -69,16 +71,14 @@ h1,h2,h3,h4{margin:0;font-family:var(--display)}
   object-fit:cover;
   filter:blur(5.5px) saturate(.92) brightness(.88);
   transform:scale(1.04);
-  opacity:0;
-  transition:opacity .8s var(--ease);
+  opacity:1;
 }
 #bgVideo.active{display:block}
-#bgVideo.ready{opacity:1}
 .studio-light{
   position:absolute;
   inset:-12%;
   filter:blur(26px);
-  transition:opacity .8s var(--ease);
+  transition:opacity .6s var(--ease);
 }
 #bgVideo.ready ~ .studio-light{opacity:0}
 .light-orb{
@@ -88,20 +88,20 @@ h1,h2,h3,h4{margin:0;font-family:var(--display)}
 }
 .light-orb.o1{
   width:680px;height:680px;
-  top:-14%;left:6%;
-  background:radial-gradient(circle,#74699224,transparent 68%);
+  top:10%;left:8%;
+  background:radial-gradient(circle at 24% 34%,#4c79b830,transparent 68%);
   animation:drift1 22s ease-in-out infinite alternate;
 }
 .light-orb.o2{
-  width:720px;height:720px;
-  top:26%;right:-10%;
-  background:radial-gradient(circle,#ac638c20,transparent 68%);
+  width:620px;height:620px;
+  top:12%;right:4%;
+  background:radial-gradient(circle at 76% 30%,#e8d6b828,transparent 68%);
   animation:drift2 26s ease-in-out infinite alternate;
 }
 .light-orb.o3{
   width:640px;height:640px;
-  bottom:-14%;left:30%;
-  background:radial-gradient(circle,#d9d4ca1c,transparent 68%);
+  bottom:-10%;left:34%;
+  background:radial-gradient(circle at 62% 50%,#94a3b820,transparent 68%);
   animation:drift3 24s ease-in-out infinite alternate;
 }
 @keyframes drift1{to{transform:translate(80px,60px) scale(1.08)}}
@@ -111,7 +111,7 @@ h1,h2,h3,h4{margin:0;font-family:var(--display)}
 .scrim{
   position:fixed;
   inset:0;
-  z-index:-2;
+  z-index:1;
   pointer-events:none;
   background:
     linear-gradient(90deg,#090a0ed6 0%,#090a0e8f 46%,#090a0e45 84%),
@@ -120,7 +120,7 @@ h1,h2,h3,h4{margin:0;font-family:var(--display)}
 .grain{
   position:fixed;
   inset:0;
-  z-index:-1;
+  z-index:1;
   pointer-events:none;
   opacity:.028;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
@@ -1104,6 +1104,10 @@ dialog#project-dialog::backdrop{
   .hero{min-height:auto;padding:108px 0 36px}
   .projects{grid-template-columns:1fr}
 }
+@media(max-width:768px){
+  #bgVideo{filter:blur(4px) saturate(.94) brightness(.9)}
+  .scrim{background:linear-gradient(180deg,#090a0e85 0%,#090a0e68 55%,#090a0eb5 100%)}
+}
 @media(max-width:640px){
   .price-main{grid-template-columns:1fr;gap:14px;padding:22px 12px}
   .price-val{grid-column:auto}
@@ -1120,7 +1124,9 @@ dialog#project-dialog::backdrop{
 <body>
 
 <div class="backdrop" aria-hidden="true">
-  <video id="bgVideo" autoplay muted loop playsinline></video>
+  <video id="bgVideo" class="active" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture>
+    <source src="bg.mp4" type="video/mp4">
+  </video>
   <div class="studio-light">
     <div class="light-orb o1"></div>
     <div class="light-orb o2"></div>
@@ -1976,19 +1982,41 @@ addEventListener("resize", onScroll);
 // Ambient background video hook
 if (CONFIG.bgVideo) {
   const v = $("#bgVideo");
-  const showVideo = () => {
-    v.classList.add("ready");
-    v.play().catch(() => {});
+  const sourceEl = v.querySelector("source");
+  const currentSrc = sourceEl ? sourceEl.getAttribute("src") : "";
+  const markReady = () => v.classList.add("ready");
+  const tryPlay = () => {
+    v.defaultMuted = true;
+    v.muted = true;
+    const p = v.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
   };
   v.muted = true;
+  v.defaultMuted = true;
   v.loop = true;
   v.playsInline = true;
-  v.preload = "auto";
-  v.addEventListener("loadeddata", showVideo, { once: true });
-  v.addEventListener("canplay", showVideo, { once: true });
-  v.src = CONFIG.bgVideo;
+  v.setAttribute("playsinline", "");
+  v.setAttribute("webkit-playsinline", "");
+  v.addEventListener("playing", markReady, { once: true });
+  v.addEventListener("loadeddata", markReady, { once: true });
+  if (currentSrc !== CONFIG.bgVideo) {
+    if (sourceEl) sourceEl.src = CONFIG.bgVideo;
+    else v.src = CONFIG.bgVideo;
+    v.load();
+  }
   v.classList.add("active");
-  if (v.readyState >= 2) showVideo();
+  if (v.readyState >= 2) markReady();
+  tryPlay();
+  const unlock = () => {
+    tryPlay();
+    window.removeEventListener("touchstart", unlock);
+    window.removeEventListener("pointerdown", unlock);
+  };
+  window.addEventListener("touchstart", unlock, { passive: true, once: true });
+  window.addEventListener("pointerdown", unlock, { passive: true, once: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && v.paused) tryPlay();
+  });
 }
 
 // Init
